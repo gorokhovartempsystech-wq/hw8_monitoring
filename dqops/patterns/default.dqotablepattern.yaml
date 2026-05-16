@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=https://cloud.dqops.com/dqo-yaml-schema/TableDefaultChecksPatternYaml-schema.json
+apiVersion: dqo/v1
+kind: default_table_checks
+spec:
+  priority: 1000
+  description: "The default configuration of data quality checks that are always activated.\
+    \ This configuration enables the volume monitoring, anomaly monitoring, timeliness\
+    \ and schema change checks."
+  profiling_checks:
+    volume:
+      profile_row_count:
+        warning:
+          min_count: 1
+    timeliness:
+      profile_data_freshness: {}
+    schema:
+      profile_column_count: {}
+  monitoring_checks:
+    daily:
+      volume:
+        daily_row_count:
+          warning:
+            min_count: 1
+        daily_row_count_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_row_count_change:
+          warning:
+            max_percent: 10.0
+      timeliness:
+        daily_data_freshness:
+          warning:
+            max_days: 2.0
+        daily_data_freshness_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_data_staleness:
+          warning:
+            max_days: 2.0
+      availability:
+        daily_table_availability:
+          warning:
+            max_failures: 0
+      schema:
+        daily_column_count: {}
+        daily_column_count_changed:
+          warning: {}
+        daily_column_list_changed:
+          warning: {}
+        daily_column_list_or_order_changed:
+          warning: {}
+        daily_column_types_changed:
+          warning: {}
+  partitioned_checks:
+    daily:
+      volume:
+        daily_partition_row_count: {}
+        daily_partition_row_count_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_partition_row_count_change:
+          warning:
+            max_percent: 10.0

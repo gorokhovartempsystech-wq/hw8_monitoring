@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://cloud.dqops.com/dqo-yaml-schema/TableYaml-schema.json
+apiVersion: dqo/v1
+kind: table
+spec:
+  incremental_time_window:
+    daily_partitioning_recent_days: 7
+    monthly_partitioning_recent_months: 1
+  monitoring_checks:
+    daily:
+      schema:
+        daily_column_count:
+          error:
+            expected_value: 4
+  columns:
+    order_id:
+      type_snapshot:
+        column_type: INTEGER
+        nullable: false
+        precision: 0
+      id: true
+      monitoring_checks:
+        daily:
+          nulls:
+            daily_nulls_percent:
+              error:
+                max_percent: 0.0
+          uniqueness:
+            daily_distinct_percent:
+              error:
+                min_percent: 100.0
+                max_percent: 100.0
+            daily_duplicate_count:
+              error:
+                max_count: 0
+          numeric:
+            daily_min_in_range:
+              error:
+                from: 0.9
+                to: 1.1
+            daily_max_in_range:
+              error:
+                from: 900.0
+                to: 1100.0
+            daily_mean_in_range:
+              error:
+                from: 450.0
+                to: 550.0
+    customer_id:
+      type_snapshot:
+        column_type: INTEGER
+        nullable: false
+        precision: 0
+      monitoring_checks:
+        daily:
+          nulls:
+            daily_nulls_percent:
+              error:
+                max_percent: 0.0
+          numeric:
+            daily_min_in_range:
+              error:
+                from: 0.9
+                to: 1.1
+            daily_max_in_range:
+              error:
+                from: 899.0
+                to: 1090.0
+            daily_mean_in_range:
+              error:
+                from: 438.0
+                to: 535.0
+    amount:
+      type_snapshot:
+        column_type: NUMERIC
+        nullable: false
+        precision: 2
+      monitoring_checks:
+        daily:
+          nulls:
+            daily_nulls_percent:
+              error:
+                max_percent: 0.0
+          uniqueness:
+            daily_distinct_percent:
+              error:
+                min_percent: 100.0
+                max_percent: 100.0
+            daily_duplicate_count:
+              error:
+                max_count: 0
+          numeric:
+            daily_min_in_range:
+              error:
+                from: 6.76
+                to: 8.27
+            daily_max_in_range:
+              error:
+                from: 8970.0
+                to: 10900.0
+            daily_mean_in_range:
+              error:
+                from: 4460.0
+                to: 5450.0
+    created_at:
+      type_snapshot:
+        column_type: TIMESTAMP WITHOUT TIME ZONE
+        nullable: true
+        precision: 6
+      monitoring_checks:
+        daily:
+          nulls:
+            daily_nulls_percent:
+              error:
+                max_percent: 0.0
+          uniqueness:
+            daily_distinct_count:
+              error:
+                min_count: 1
+                max_count: 1
+          datetime:
+            daily_date_values_in_future_percent:
+              parameters:
+                max_future_days: 0.0
+              error:
+                max_percent: 0.0
+            daily_date_in_range_percent:
+              parameters:
+                min_date: 2026-05-14
+                max_date: 2036-02-13
+              error:
+                min_percent: 100.0

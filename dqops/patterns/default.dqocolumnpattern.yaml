@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://cloud.dqops.com/dqo-yaml-schema/ColumnDefaultChecksPatternYaml-schema.json
+apiVersion: dqo/v1
+kind: default_column_checks
+spec:
+  priority: 1000
+  description: "The default configuration of data quality checks that are always activated.\
+    \ This configuration enables the volume monitoring, anomaly monitoring, timeliness\
+    \ and schema change checks."
+  profiling_checks:
+    nulls:
+      profile_nulls_count:
+        warning:
+          max_count: 0
+      profile_nulls_percent: {}
+      profile_not_nulls_count:
+        warning:
+          min_count: 1
+      profile_empty_column_found:
+        warning: {}
+  monitoring_checks:
+    daily:
+      nulls:
+        daily_nulls_count: {}
+        daily_nulls_percent: {}
+        daily_nulls_percent_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_not_nulls_percent: {}
+        daily_nulls_percent_change:
+          warning:
+            max_percent: 10.0
+      uniqueness:
+        daily_distinct_count_anomaly:
+          warning:
+            anomaly_percent: 1.0
+      anomaly:
+        daily_sum_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_mean_anomaly:
+          warning:
+            anomaly_percent: 1.0
+      datatype:
+        daily_detected_datatype_in_text_changed:
+          warning: {}
+      schema:
+        daily_column_exists:
+          warning: {}
+        daily_column_type_changed:
+          warning: {}
+  partitioned_checks:
+    daily:
+      nulls:
+        daily_partition_nulls_count: {}
+        daily_partition_nulls_percent: {}
+        daily_partition_nulls_percent_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_partition_not_nulls_percent: {}
+      uniqueness:
+        daily_partition_distinct_count_anomaly:
+          warning:
+            anomaly_percent: 1.0
+      anomaly:
+        daily_partition_sum_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_partition_mean_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_partition_min_anomaly:
+          warning:
+            anomaly_percent: 1.0
+        daily_partition_max_anomaly:
+          warning:
+            anomaly_percent: 1.0
+      datatype:
+        daily_partition_detected_datatype_in_text_changed:
+          warning: {}

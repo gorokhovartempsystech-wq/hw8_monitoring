@@ -1,0 +1,16 @@
+# venv и кеши
+dqops/venv/
+__pycache__/
+*.pyc
+
+# DQOps userhome (генерится локально)
+dqops/.localsettings.dqolocalsettings.dqo.yaml
+dqops/.data/
+dqops/.logs/
+dqops/.index/
+
+# Grafana state
+grafana_data/
+
+# системное
+.DS_Store
